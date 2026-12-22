@@ -70,6 +70,43 @@
     </div>
   </div>
 </section>
+<section class="section" id="year-end-mix-promo">
+  <div class="container reveal" style="text-align:center">
+    <div class="eyebrow">Artemius • Mixcloud</div>
+    <h2>Mix de fin d’année 2027</h2>
+    <p class="section-intro" style="margin-left:auto;margin-right:auto">Un mix spécial pour accompagner la fin d’année et accueillir 2027.</p>
+    <div style="max-width:360px;margin:0 auto">
+      <a href="https://www.mixcloud.com/ArtemiusDySo/2027/" target="_blank" rel="noopener" aria-label="Écouter le mix de fin d’année 2027 sur Mixcloud">
+        <img id="year-end-mix-cover" alt="Jaquette du mix de fin d’année 2027 — Artemius" hidden style="display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:20px;box-shadow:0 24px 70px rgba(0,0,0,.34)">
+      </a>
+      <div id="year-end-mix-player" hidden style="margin-top:12px;border-radius:16px;overflow:hidden">
+        <iframe title="Mix de fin d’année 2027 sur Mixcloud" width="100%" height="180" src="https://www.mixcloud.com/widget/iframe/?hide_cover=0&amp;feed=%2FArtemiusDySo%2F2027%2F" frameborder="0" allow="autoplay"></iframe>
+      </div>
+      <a class="btn btn-primary" href="https://www.mixcloud.com/ArtemiusDySo/2027/" target="_blank" rel="noopener" style="margin-top:20px">Écouter le mix sur Mixcloud ↗</a>
+    </div>
+  </div>
+</section>
 <section id="presentation" class="section"><div class="container reveal"><div class="eyebrow">Le roman</div><h2>Et si la réalité n'était qu'une couche superficielle&nbsp;?</h2><p class="section-intro">En quête de vérité, Léa traverse un monde où les légendes rejoignent la science et où chaque découverte remet en question notre perception de l'univers. Une aventure spirituelle et philosophique qui invite le lecteur à voir au-delà, comprendre… et se libérer.</p><div class="grid-3"><article class="card"><div class="card-num">01 • Quête</div><h3>Une recherche de sens</h3><p>Un parcours personnel où curiosité, intuition et désir de comprendre se rencontrent.</p></article><article class="card"><div class="card-num">02 • Perception</div><h3>Un autre regard</h3><p>Une fiction qui explore la frontière entre ce que nous percevons, ce que nous croyons et ce qui pourrait nous échapper.</p></article><article class="card"><div class="card-num">03 • Univers</div><h3>Le récit devient musique</h3><p>Le monde du livre se prolonge dans les créations de Lea & Artemius, entre électronique, émotion et atmosphères cinématographiques.</p></article></div></div></section>
 <section class="section"><div class="container reveal"><div class="quote">« Voir au-delà. Comprendre. Se libérer. »</div><div class="cta"><a class="btn btn-primary" href="https://www.amazon.fr/dp/B0HKZTM2JB" target="_blank" rel="noopener">Acheter le livre ↗</a><a class="btn btn-secondary" href="musique.html">Découvrir l'univers musical →</a></div></div></section>
-<section class="section"><div class="container reveal"><div class="eyebrow">Expérience interactive</div><h2>Entrez dans le jeu de Léa</h2><p class="section-intro">Retrouvez l’univers du Code Source dans un jeu de mémoire musicale : quatre fréquences, 100 niveaux, des points, des records et des points d’ancrage. Jouez seul ou à plusieurs.</p><div class="cta"><a class="btn btn-primary" href="echoes-of-the-stage.html?lang=fr">Jouer à Echoes of the Stage ✦</a></div></div></section></main><footer class="footer"><div class="container footer-inner"><div>© <span data-year></span> Lea & Artemius</div><div class="social"><a href="https://www.youtube.com/@LeaetArtemius" target="_blank" rel="noopener">YouTube</a><a href="https://www.mixcloud.com/ArtemiusDySo/" target="_blank" rel="noopener">Mixcloud</a><a href="mailto:leaetartemius@gmail.com">Contact</a></div></div></footer><script src="script.js?v=20261007-1625"></script></body></html>
+<section class="section"><div class="container reveal"><div class="eyebrow">Expérience interactive</div><h2>Entrez dans le jeu de Léa</h2><p class="section-intro">Retrouvez l’univers du Code Source dans un jeu de mémoire musicale : quatre fréquences, 100 niveaux, des points, des records et des points d’ancrage. Jouez seul ou à plusieurs.</p><div class="cta"><a class="btn btn-primary" href="echoes-of-the-stage.html?lang=fr">Jouer à Echoes of the Stage ✦</a></div></div></section></main><footer class="footer"><div class="container footer-inner"><div>© <span data-year></span> Lea & Artemius</div><div class="social"><a href="https://www.youtube.com/@LeaetArtemius" target="_blank" rel="noopener">YouTube</a><a href="https://www.mixcloud.com/ArtemiusDySo/" target="_blank" rel="noopener">Mixcloud</a><a href="mailto:leaetartemius@gmail.com">Contact</a></div></div></footer><script src="script.js?v=20261007-1625"></script><script>
+(() => {
+  const cover = document.getElementById('year-end-mix-cover');
+  const player = document.getElementById('year-end-mix-player');
+  if (!cover) return;
+  fetch('https://api.mixcloud.com/ArtemiusDySo/2027/')
+    .then(response => {
+      if (!response.ok) throw new Error('Mixcloud artwork unavailable');
+      return response.json();
+    })
+    .then(show => {
+      const imageUrl = show.pictures?.large || show.pictures?.medium || show.pictures?.small;
+      if (!imageUrl) throw new Error('No cover art returned');
+      cover.src = imageUrl;
+      cover.hidden = false;
+    })
+    .catch(() => {
+      if (player) player.hidden = false;
+    });
+})();
+</script>
+</body></html>
